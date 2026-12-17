@@ -1,0 +1,41 @@
+{
+  "name": "BCA Buddy — SDC Mysuru",
+  "short_name": "BCA Buddy",
+  "description": "Smart Campus Companion for BCA V Sem Sec A (Odd Sem 2026-27), Seshadripuram Degree College, Mysuru",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#1E3A8A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/images/app-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Timetable",
+      "url": "./timetable.html",
+      "description": "View Batch 1 & 2 Timetable"
+    },
+    {
+      "name": "Homework",
+      "url": "./homework.html",
+      "description": "Check assignments and deadlines"
+    },
+    {
+      "name": "Notices",
+      "url": "./announcements.html",
+      "description": "College and Class Notices"
+    },
+    {
+      "name": "ToDo List",
+      "url": "./todo.html",
+      "description": "Private student task manager"
+    }
+  ],
+  "categories": ["education", "productivity", "utilities"]
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Exams — BCA Buddy | SDC Mysuru</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#3B0764">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" href="./assets/images/college/sdc-logo.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/dark.css">
+  <link rel="stylesheet" href="./assets/css/animations.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script>
+    if (!localStorage.getItem('bca_current_user') && !window.location.pathname.endsWith('setup.html')) {
+      window.location.href = './setup.html';
+    }
+  </script>
+</head>
+<body>
+<div class="app-wrapper">
+<aside class="desktop-sidebar">
+  <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border-subtle);">
+    <img src="./assets/images/college/sdc-logo.png" style="width:46px; height:46px; border-radius:50%; object-fit:contain; background:#FFF; padding:2px; border:1px solid var(--border-subtle);" alt="SDC Logo" />
+    <div>
+      <div style="font-weight:800; font-size:1.05rem; color:var(--text-primary);">BCA Buddy</div>
+      <div style="font-size:0.72rem; font-weight:700; color:var(--primary-light);">SDC MYSURU • V SEM A</div>
+    </div>
+  </div>
+  <nav style="display:flex; flex-direction:column; gap:6px;">
+    <a href="./index.html" id="sidebarHomeLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>🏠</span>
+      <span class="sidebar-label">Dashboard</span>
+      <span class="quick-badge badge-total" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./timetable.html" id="sidebarTimetableLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>📅</span>
+      <span class="sidebar-label">Timetable</span>
+    </a>
+    <a href="./homework.html" id="sidebarHwLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>📝</span>
+      <span class="sidebar-label">Homework</span>
+      <span class="quick-badge badge-hw" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./notes.html" id="sidebarNotesLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>📚</span>
+      <span class="sidebar-label">Study Notes</span>
+      <span class="quick-badge badge-notes" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./announcements.html" id="sidebarNoticeLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>📢</span>
+      <span class="sidebar-label">Notices</span>
+      <span class="quick-badge badge-notice" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./exams.html" id="sidebarExamsLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; background:var(--primary-subtle); color:var(--primary-light); font-weight:800;">
+      <span>🎯</span>
+      <span class="sidebar-label">Exams</span>
+      <span class="quick-badge badge-exams" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./todo.html" id="sidebarTodoLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>✅</span>
+      <span class="sidebar-label">Private ToDo</span>
+    </a>
+    <a href="./admin.html" id="sidebarAdminLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>🛡️</span>
+      <span class="sidebar-label">Management Panel</span>
+    </a>
+    <a href="./settings.html" id="sidebarSettingsLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>⚙️</span>
+      <span class="sidebar-label">Settings</span>
+    </a>
+  </nav>
+  <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--border-subtle); font-size:0.75rem; color:var(--text-muted); text-align:center;">
+    Seshadripuram Degree College<br>Hebbal, Mysuru – 570 017
+  </div>
+</aside>
+
+  <main class="main-content">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+      <div>
+        <h2 style="font-size:1.35rem; font-weight:800;">🎯 Exam Timetable</h2>
+        <p style="font-size:0.8rem; color:var(--text-secondary);">Internal Assessment (IA), Preparatory & Finals</p>
+      </div>
+      <button class="btn btn-primary cr-only-btn" onclick="BCA_UI.openModal('examModal')">
+        ➕ Add Exam Schedule
+      </button>
+    </div>
+
+    <div id="examsListContainer">
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="examModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Build Exam Timetable</h3>
+        <span class="modal-close" onclick="BCA_UI.closeModal('examModal')">&times;</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Exam Type</label>
+        <select id="exType" class="form-control" required>
+          <option value="" disabled selected>-- Select Exam Type --</option>
+          <option value="Internal Assessment (IA)">Internal Assessment (IA)</option>
+          <option value="Preparatory Exam">Preparatory Exam</option>
+          <option value="Semester Final Exam">Semester Final Exam</option>
+        </select>
+      </div>
+
+      <div id="examRows"></div>
+
+      <button type="button" class="btn btn-secondary btn-block" onclick="addExamRow()" style="margin-top:8px;">➕ Add Subject</button>
+      <button type="button" class="btn btn-primary btn-block" onclick="publishExamTimetable()" style="padding:12px;margin-top:10px;">🎯 Publish Exam Timetable</button>
+      <p id="examBuilderHint" style="font-size:.75rem;color:var(--text-secondary);margin-top:8px;">Add all 6 theory subjects before publishing. Labs are not included.</p>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_SUBJECTS = [
+      'Network Security',
+      'Computer Graphics & Multimedia',
+      'Enterprise Resource Planning',
+      'Fundamentals of Artificial Intelligence',
+      'Design and Analysis of Algorithms',
+      'Blockchain Technology'
+    ];
+    let examRows = [];
+
+    function renderExamsList(list) {
+      const container = document.getElementById('examsListContainer');
+      const visible = list || []; // Shows all exams to everyone, including the author!
+
+      if (!visible.length) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">📝</div><h4>No exam timetable published</h4><p>Upcoming IA and exam schedules will be listed here.</p></div>';
+        return;
+      }
+
+      let html = '';
+      visible.forEach(ex => {
+        const deleteHtml = BCA_AUTH.canEditAcademic()
+          ? `<button class="btn btn-secondary" style="padding:5px 9px;color:var(--danger);" onclick="BCA_ADMIN.deleteItem('exams','${ex.id}')">🗑️ Delete</button>`
+          : '';
+        html += `<div class="content-card fade-in" style="border-left:5px solid var(--danger);margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <span class="status-pill holiday">${ex.examType || 'Exam'}</span>
+            <span style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:.85rem;">${ex.date || '-'} ${deleteHtml}</span>
+          </div>
+          <h3 style="font-size:1.15rem;font-weight:800;margin:6px 0;">${ex.subject}</h3>
+          <div style="font-size:.84rem;color:var(--text-secondary);">⏰ ${BCA_TIMETABLE.format12Hour(ex.startTime)} – ${BCA_TIMETABLE.format12Hour(ex.endTime)}</div>
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function addExamRow(prefill = {}) {
+      const id = Date.now() + Math.random();
+      examRows.push({ id, ...prefill });
+      renderExamRows();
+    }
+
+    function removeExamRow(id) {
+      examRows = examRows.filter(r => r.id !== id);
+      renderExamRows();
+    }
+
+    function renderExamRows() {
+      const box = document.getElementById('examRows');
+      const selected = examRows.map(r => r.subject).filter(Boolean);
+
+      box.innerHTML = examRows.map((row, index) => `
+        <div class="content-card" style="margin-bottom:10px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <b>Subject ${index + 1}</b>
+            <button type="button" class="btn btn-secondary" style="padding:4px 8px;color:var(--danger);" onclick="removeExamRow(${row.id})">Remove</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-control exam-subject" data-id="${row.id}">
+              <option value="" disabled ${row.subject ? '' : 'selected'}>-- Select Theory Subject --</option>
+              ${EXAM_SUBJECTS.map(sub => `<option value="${sub}" ${row.subject === sub ? 'selected' : ''} ${selected.includes(sub) && row.subject !== sub ? 'disabled' : ''}>${sub}</option>`).join('')}
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-group"><label class="form-label">Exam Date</label><input type="date" class="form-control exam-date" data-id="${row.id}" value="${row.date || ''}"></div>
+            <div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-group"><label class="form-label">Start Time</label><input type="time" class="form-control exam-start" data-id="${row.id}" value="${row.startTime || ''}"></div>
+            <div class="form-group"><label class="form-label">End Time</label><input type="time" class="form-control exam-end" data-id="${row.id}" value="${row.endTime || ''}"></div>
+          </div>
+        </div>`).join('');
+
+      box.querySelectorAll('.exam-subject').forEach(el => el.onchange = () => updateExamRow(el.dataset.id, 'subject', el.value));
+      box.querySelectorAll('.exam-date').forEach(el => el.onchange = () => updateExamRow(el.dataset.id, 'date', el.value));
+      box.querySelectorAll('.exam-start').forEach(el => el.onchange = () => updateExamRow(el.dataset.id, 'startTime', el.value));
+      box.querySelectorAll('.exam-end').forEach(el => el.onchange = () => updateExamRow(el.dataset.id, 'endTime', el.value));
+
+      document.getElementById('examBuilderHint').textContent =
+        `${examRows.length}/6 subjects added. ${examRows.length === 6 ? 'All theory subjects added — ready to publish.' : 'Add all 6 theory subjects before publishing. Labs are not included.'}`;
+    }
+
+    function updateExamRow(id, key, value) {
+      const row = examRows.find(r => String(r.id) === String(id));
+      if (row) row[key] = value;
+      if (key === 'subject') renderExamRows();
+    }
+
+    async function publishExamTimetable() {
+      const examType = document.getElementById('exType').value;
+      if (!examType) return BCA_UI.showToast('Select an exam type first.', 'warning');
+      if (examRows.length !== 6) return BCA_UI.showToast('Add all 6 theory subjects before publishing.', 'warning');
+
+      const subjects = examRows.map(r => r.subject);
+      if (new Set(subjects).size !== 6 || EXAM_SUBJECTS.some(s => !subjects.includes(s))) {
+        return BCA_UI.showToast('Each of the 6 theory subjects must be selected exactly once.', 'warning');
+      }
+      if (examRows.some(r => !r.date || !r.startTime || !r.endTime)) {
+        return BCA_UI.showToast('Complete date, start time and end time for every subject.', 'warning');
+      }
+      if (examRows.some(r => r.endTime <= r.startTime)) {
+        return BCA_UI.showToast('End time must be later than start time.', 'warning');
+      }
+
+      for (const row of examRows) {
+        const id = await BCA_ADMIN.createExam({
+          examType,
+          subject: row.subject,
+          date: row.date,
+          startTime: row.startTime,
+          endTime: row.endTime
+        });
+        if (!id) return;
+      }
+
+      BCA_UI.closeModal('examModal');
+      document.getElementById('exType').value = '';
+      examRows = [];
+      document.getElementById('examRows').innerHTML = '';
+      renderExamRows();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      BCA_AUTH.applyRoleToUI();
+      window.BCA_DB.subscribe('exams', list => {
+        renderExamsList(list);
+        BCA_NOTIFICATIONS.markCategoryRead('exams', list);
+      });
+      addExamRow();
+    });
+  </script>
+
+<nav class="bottom-nav">
+  <a href="./index.html" class="nav-item">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+    <span class="nav-badge badge-total" style="display:none;">0</span>
+  </a>
+  <a href="./timetable.html" class="nav-item">
+    <span class="nav-icon">📅</span>
+    <span>Timetable</span>
+  </a>
+  <a href="./homework.html" class="nav-item">
+    <span class="nav-icon">📝</span>
+    <span>Homework</span>
+    <span class="nav-badge badge-hw" style="display:none;">0</span>
+  </a>
+  <a href="./notes.html" class="nav-item">
+    <span class="nav-icon">📚</span>
+    <span>Notes</span>
+    <span class="nav-badge badge-notes" style="display:none;">0</span>
+  </a>
+  <a href="./announcements.html" class="nav-item">
+    <span class="nav-icon">📢</span>
+    <span>Notices</span>
+    <span class="nav-badge badge-notice" style="display:none;">0</span>
+  </a>
+  <a href="./exams.html" class="nav-item active">
+    <span class="nav-icon">🎯</span>
+    <span>Exams</span>
+    <span class="nav-badge badge-exams" style="display:none;">0</span>
+  </a>
+  <a href="./settings.html" class="nav-item">
+    <span class="nav-icon">⚙️</span>
+    <span>Settings</span>
+  </a>
+</nav>
+</div>
+
+  <script src="./assets/js/firebase.js"></script>
+  <script src="./assets/js/auth.js"></script>
+  <script src="./assets/js/timetable.js"></script>
+  <script src="./assets/js/notifications.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script src="./assets/js/admin.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW note:', err));
+    }
+  </script>
+</body>
+</html>

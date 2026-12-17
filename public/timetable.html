@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Timetable — BCA Buddy | SDC Mysuru</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#3B0764">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" href="./assets/images/college/sdc-logo.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/dark.css">
+  <link rel="stylesheet" href="./assets/css/animations.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div class="app-wrapper">
+<aside class="desktop-sidebar">
+  <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border-subtle);">
+    <img src="./assets/images/college/sdc-logo.png" style="width:46px; height:46px; border-radius:50%; object-fit:contain; background:#FFF; padding:2px; border:1px solid var(--border-subtle);" alt="SDC Logo" />
+    <div>
+      <div style="font-weight:800; font-size:1.05rem; color:var(--text-primary);">BCA Buddy</div>
+      <div style="font-size:0.72rem; font-weight:700; color:var(--primary-light);">SDC MYSURU • V SEM A</div>
+    </div>
+  </div>
+  <nav style="display:flex; flex-direction:column; gap:6px;">
+    <a href="./index.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>🏠</span>
+      <span>Dashboard</span>
+      <span class="quick-badge badge-total" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./timetable.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; background:var(--primary-subtle); color:var(--primary-light); font-weight:800;">
+      <span>📅</span>
+      <span>Timetable</span>
+      
+    </a>
+    <a href="./homework.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>📝</span>
+      <span>Homework</span>
+      <span class="quick-badge badge-hw" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./notes.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>📚</span>
+      <span>Study Notes</span>
+      <span class="quick-badge badge-notes" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./announcements.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>📢</span>
+      <span>Notices</span>
+      <span class="quick-badge badge-notice" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./exams.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>🎯</span>
+      <span>Exams</span>
+      <span class="quick-badge badge-exams" style="position:static; margin-left:auto; display:none;">0</span>
+    </a>
+    <a href="./todo.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>✅</span>
+      <span>Private ToDo</span>
+      
+    </a>
+    <a href="./admin.html" id="sidebarAdminLink" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>🛡️</span>
+      <span class="sidebar-label">Management Panel</span>
+      
+    </a>
+    <a href="./settings.html" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:var(--radius-md); text-decoration:none; font-size:0.88rem; transition:0.2s ease; color:var(--text-secondary);">
+      <span>⚙️</span>
+      <span>Settings</span>
+      
+    </a>
+  </nav>
+  <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--border-subtle); font-size:0.75rem; color:var(--text-muted); text-align:center;">
+    Seshadripuram Degree College<br>Hebbal, Mysuru – 570 017
+  </div>
+</aside>
+  <main class="main-content">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+      <div>
+        <h2 style="font-size:1.35rem; font-weight:800;">📅 BCA Timetable</h2>
+        <p style="font-size:0.8rem; color:var(--text-secondary);">Odd Semester 2026–27 (June – Oct 2026)</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <select id="batchSelector" class="form-control" style="padding:6px 12px; font-weight:700; width:auto;" onchange="changeBatch(this.value)">
+          <option value="Batch 1">Batch 1</option>
+          <option value="Batch 2">Batch 2</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Calendar Toggle Button (Default Collapsed as requested) -->
+    <div style="margin-bottom:14px;">
+      <button class="btn btn-secondary" id="calendarToggleBtn" onclick="toggleCalendar()" style="width:100%; justify-content:space-between; padding:10px 16px;">
+        <span style="display:flex; align-items:center; gap:8px;">
+          <span>📅</span>
+          <span id="calendarButtonText">Open Month Calendar (June – Oct 2026)</span>
+        </span>
+        <span id="calendarArrowIcon">▼</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Calendar Container -->
+    <div class="content-card" id="collapsibleCalendar" style="display:none; padding:14px; margin-bottom:16px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <button class="btn btn-secondary" onclick="shiftMonth(-1)" style="padding:4px 10px;">◀ Prev</button>
+        <span id="calendarMonthLabel" style="font-weight:800; font-size:0.95rem; color:var(--primary-dark);">August 2026</span>
+        <button class="btn btn-secondary" onclick="shiftMonth(1)" style="padding:4px 10px;">Next ▶</button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; text-align:center; font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div id="calendarDatesGrid" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px;"></div>
+    </div>
+
+    <!-- Day Navigation Tabs (Always directly visible) -->
+    <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:16px;" id="dayTabsContainer">
+      <button class="btn btn-secondary day-tab active" onclick="selectDay('Monday')">Monday</button>
+      <button class="btn btn-secondary day-tab" onclick="selectDay('Tuesday')">Tuesday</button>
+      <button class="btn btn-secondary day-tab" onclick="selectDay('Wednesday')">Wednesday</button>
+      <button class="btn btn-secondary day-tab" onclick="selectDay('Thursday')">Thursday</button>
+      <button class="btn btn-secondary day-tab" onclick="selectDay('Friday')">Friday</button>
+      <button class="btn btn-secondary day-tab" onclick="selectDay('Saturday')">Saturday</button>
+      <button class="btn btn-secondary day-tab" onclick="selectDay('Sunday')">Sunday</button>
+    </div>
+
+    <!-- Day Schedule Slots Container -->
+    <div id="timetableSlotsList">
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+    </div>
+  </main>
+
+  <script>
+    let currentSelectedDay = 'Monday';
+    let calYear = 2026;
+    let calMonth = 7; // August 2026
+    let selectedCalendarDate = new Date(2026, 7, 31);
+    let calendarOpen = false;
+
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    function toggleCalendar() {
+      calendarOpen = !calendarOpen;
+      const el = document.getElementById('collapsibleCalendar');
+      const arrow = document.getElementById('calendarArrowIcon');
+      const txt = document.getElementById('calendarButtonText');
+
+      if (calendarOpen) {
+        el.style.display = 'block';
+        arrow.textContent = '▲';
+        txt.textContent = 'Hide Month Calendar';
+        renderCalendar();
+      } else {
+        el.style.display = 'none';
+        arrow.textContent = '▼';
+        txt.textContent = 'Open Month Calendar (June – Oct 2026)';
+      }
+    }
+
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 5) calMonth = 5;
+      if (calMonth > 9) calMonth = 9;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calendarMonthLabel').textContent = monthNames[calMonth] + ' ' + calYear;
+      const grid = document.getElementById('calendarDatesGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += '<div></div>';
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const isSelected = selectedCalendarDate.getDate() === d && selectedCalendarDate.getMonth() === calMonth;
+        const dateObj = new Date(calYear, calMonth, d);
+        const dayIdx = dateObj.getDay();
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+        const btn = document.createElement('button');
+        btn.textContent = d;
+        btn.style.cssText = 'padding: 8px 4px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.82rem; background: ' + (isSelected ? 'var(--primary-light)' : 'var(--bg-main)') + '; color: ' + (isSelected ? '#FFF' : 'var(--text-primary)') + '; border: 1px solid ' + (isSelected ? 'var(--primary-light)' : 'var(--border-subtle)');
+        btn.onclick = () => {
+          selectedCalendarDate = dateObj;
+          renderCalendar();
+          selectDay(days[dayIdx]);
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function selectDay(dayName) {
+      currentSelectedDay = dayName;
+      document.querySelectorAll('.day-tab').forEach(t => {
+        const isMatch = t.textContent === dayName;
+        t.classList.toggle('active', isMatch);
+        t.style.background = isMatch ? 'var(--primary-light)' : 'var(--bg-main)';
+        t.style.color = isMatch ? '#FFF' : 'var(--text-primary)';
+      });
+      renderTimetableSlots();
+    }
+
+    async function changeBatch(batch) {
+      try {
+        await BCA_AUTH.updateProfile({ batch });
+      } catch (e) {
+        BCA_UI.showToast(e.message, 'danger');
+      }
+      renderTimetableSlots();
+    }
+
+    function renderTimetableSlots() {
+      const container = document.getElementById('timetableSlotsList');
+      const batch = document.getElementById('batchSelector').value;
+      const schedule = BCA_TIMETABLE.getDaySchedule(currentSelectedDay, batch);
+
+      if (currentSelectedDay === 'Sunday' || schedule.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">🏖️</div><h4>Sunday / Holiday</h4><p>No regular timetable classes scheduled for ' + currentSelectedDay + '.</p></div>';
+        return;
+      }
+
+      let html = '';
+      schedule.forEach((slot) => {
+        const isBreak = slot.type === 'Break' || slot.type === 'Assembly';
+        const isLab = slot.isLab;
+
+        html += '<div class="content-card fade-in" style="border-left: 4px solid ' + (isLab ? 'var(--accent)' : isBreak ? 'var(--info)' : 'var(--primary-light)') + ';">';
+        html += '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">';
+        html += '<span class="status-pill ' + (isLab ? 'upcoming' : isBreak ? 'holiday' : 'active-now') + '">' + slot.type + (slot.isLab ? ' • ' + batch : '') + '</span>';
+        html += '<span style="font-weight:700; font-size:0.85rem; color:var(--text-secondary);">' + BCA_TIMETABLE.format12Hour(slot.startTime) + ' – ' + BCA_TIMETABLE.format12Hour(slot.endTime) + '</span>';
+        html += '</div>';
+        html += '<h3 style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">' + slot.subject + '</h3>';
+        html += '<div style="font-size:0.82rem; color:var(--text-secondary); display:flex; gap:16px; flex-wrap:wrap;">';
+        if (slot.faculty && slot.faculty !== '-') {
+          html += '<span>👨‍🏫 Faculty: <b>' + slot.faculty + '</b></span>';
+        }
+        html += '</div></div>';
+      });
+      container.innerHTML = html;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = BCA_AUTH.getUser();
+      BCA_AUTH.applyRoleToUI();
+      if (user && user.batch) document.getElementById('batchSelector').value = user.batch;
+      selectDay('Monday');
+    });
+  </script>
+<nav class="bottom-nav">
+  <a href="./index.html" class="nav-item">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+    <span class="nav-badge badge-total" style="display:none;">0</span>
+  </a>
+  <a href="./timetable.html" class="nav-item active">
+    <span class="nav-icon">📅</span>
+    <span>Timetable</span>
+    
+  </a>
+  <a href="./homework.html" class="nav-item">
+    <span class="nav-icon">📝</span>
+    <span>Homework</span>
+    <span class="nav-badge badge-hw" style="display:none;">0</span>
+  </a>
+  <a href="./notes.html" class="nav-item">
+    <span class="nav-icon">📚</span>
+    <span>Notes</span>
+    <span class="nav-badge badge-notes" style="display:none;">0</span>
+  </a>
+  <a href="./announcements.html" class="nav-item">
+    <span class="nav-icon">📢</span>
+    <span>Notices</span>
+    <span class="nav-badge badge-notice" style="display:none;">0</span>
+  </a>
+  <a href="./exams.html" class="nav-item">
+    <span class="nav-icon">🎯</span>
+    <span>Exams</span>
+    <span class="nav-badge badge-exams" style="display:none;">0</span>
+  </a>
+  <a href="./settings.html" class="nav-item">
+    <span class="nav-icon">⚙️</span>
+    <span>Settings</span>
+    
+  </a>
+</nav></div>
+  <script src="./assets/js/firebase.js"></script>
+  <script src="./assets/js/auth.js"></script>
+  <script src="./assets/js/timetable.js"></script>
+  <script src="./assets/js/notifications.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script src="./assets/js/admin.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration note:', err));
+    }
+  </script>
+</body>
+</html>

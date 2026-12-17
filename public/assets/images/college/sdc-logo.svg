@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C1D95"/>
+      <stop offset="50%" stop-color="#3B0764"/>
+      <stop offset="100%" stop-color="#2E1065"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="40%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="sGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="40%" stop-color="#5B21B6"/>
+      <stop offset="100%" stop-color="#3B0764"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Purple Ring -->
+  <circle cx="250" cy="225" r="190" fill="none" stroke="url(#purpleGrad)" stroke-width="26" filter="url(#dropShadow)"/>
+  <circle cx="250" cy="225" r="202" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="250" cy="225" r="176" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+  <circle cx="250" cy="225" r="172" fill="#FFFFFF"/>
+
+  <!-- Top "SINCE 1930" Arc Text area -->
+  <path id="sinceArc" d="M 180,120 Q 250,95 320,120" fill="none"/>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="20" fill="#0F172A" letter-spacing="3" text-anchor="middle">
+    <textPath href="#sinceArc" startOffset="50%">SINCE 1930</textPath>
+  </text>
+
+  <!-- Circular Outer Text: Seshadripuram Educational Trust -->
+  <path id="topTextArc" d="M 85,225 A 165,165 0 1,1 415,225" fill="none"/>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="26" fill="#FFFFFF" letter-spacing="2.5">
+    <textPath href="#topTextArc" startOffset="50%" text-anchor="middle">
+      Seshadripuram Educational Trust
+    </textPath>
+  </text>
+
+  <!-- Open Book in Center (Golden) -->
+  <g transform="translate(130, 130)" filter="url(#dropShadow)">
+    <!-- Book Pages Left -->
+    <path d="M 120,165 Q 60,150 0,160 L 0,80 Q 60,70 120,85 Z" fill="url(#goldGrad)" stroke="#B45309" stroke-width="2"/>
+    <path d="M 120,155 Q 60,140 10,150 L 10,75 Q 60,65 120,80 Z" fill="#FEF08A" opacity="0.8"/>
+    <!-- Book Pages Right -->
+    <path d="M 120,165 Q 180,150 240,160 L 240,80 Q 180,70 120,85 Z" fill="url(#goldGrad)" stroke="#B45309" stroke-width="2"/>
+    <path d="M 120,155 Q 180,140 230,150 L 230,75 Q 180,65 120,80 Z" fill="#FEF08A" opacity="0.8"/>
+    <!-- Page Lines -->
+    <line x1="20" y1="95" x2="105" y2="105" stroke="#D97706" stroke-width="2" opacity="0.6"/>
+    <line x1="20" y1="115" x2="105" y2="125" stroke="#D97706" stroke-width="2" opacity="0.6"/>
+    <line x1="20" y1="135" x2="105" y2="145" stroke="#D97706" stroke-width="2" opacity="0.6"/>
+    <line x1="135" y1="105" x2="220" y2="95" stroke="#D97706" stroke-width="2" opacity="0.6"/>
+    <line x1="135" y1="125" x2="220" y2="115" stroke="#D97706" stroke-width="2" opacity="0.6"/>
+    <line x1="135" y1="145" x2="220" y2="135" stroke="#D97706" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Stylized 3D Letter 'S' in Center -->
+  <g transform="translate(205, 125)" filter="url(#dropShadow)">
+    <path d="M 75,10 C 35,5 15,30 15,55 C 15,80 35,95 65,105 C 85,112 90,120 90,135 C 90,155 70,165 45,160 C 25,155 10,140 5,130 L -5,148 C 5,165 25,180 50,185 C 85,190 115,170 115,135 C 115,108 90,92 60,82 C 40,75 35,68 35,55 C 35,40 50,28 75,32 C 90,35 102,45 108,55 L 118,38 C 110,24 95,12 75,10 Z" fill="url(#sGrad)" stroke="#2E1065" stroke-width="3"/>
+  </g>
+
+  <!-- Bottom Infinity Knot Symbol -->
+  <g transform="translate(250, 360)">
+    <path d="M -45,0 C -45,-15 -20,-15 0,0 C 20,15 45,15 45,0 C 45,-15 20,-15 0,0 C -20,15 -45,15 -45,0 Z" fill="none" stroke="url(#purpleGrad)" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom Purple Ribbon with "INSTITUTIONS" -->
+  <g transform="translate(250, 435)" filter="url(#dropShadow)">
+    <!-- Ribbon tails -->
+    <path d="M -200,-5 L -230,15 L -200,35 L -170,15 Z" fill="#2E1065"/>
+    <path d="M 200,-5 L 230,15 L 200,35 L 170,15 Z" fill="#2E1065"/>
+    <!-- Main Banner Body -->
+    <rect x="-175" y="-18" width="350" height="48" rx="8" fill="url(#purpleGrad)" stroke="url(#goldGrad)" stroke-width="2"/>
+    <text x="0" y="14" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="24" fill="#FFFFFF" letter-spacing="6" text-anchor="middle">
+      INSTITUTIONS
+    </text>
+  </g>
+</svg>

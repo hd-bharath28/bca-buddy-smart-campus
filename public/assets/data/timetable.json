@@ -1,0 +1,490 @@
+{
+  "Monday": [
+    {
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "subject": "Network Security",
+      "subjectId": "NS",
+      "faculty": "Mr. Tejaswi S",
+      "facultyShort": "TS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "subject": "Computer Graphics & Multimedia",
+      "subjectId": "CGM",
+      "faculty": "Mr. Uday Kumar",
+      "facultyShort": "UD",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "subject": "Enterprise Resource Planning",
+      "subjectId": "ERP",
+      "faculty": "Mr. Guraprasad",
+      "facultyShort": "GP",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "12:00",
+      "endTime": "12:45",
+      "subject": "Lunch Break",
+      "subjectId": "BREAK",
+      "faculty": "-",
+      "facultyShort": "-",
+      "type": "Break",
+      "isLab": false
+    },
+    {
+      "startTime": "12:45",
+      "endTime": "13:45",
+      "subject": "Fundamentals of Artificial Intelligence",
+      "subjectId": "FAI",
+      "faculty": "Ms. Ashwini",
+      "facultyShort": "AS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "13:45",
+      "endTime": "15:15",
+      "subject": "Lab Session",
+      "subjectId": "LAB",
+      "type": "Lab",
+      "isLab": true,
+      "batches": {
+        "Batch 1": {
+          "subject": "Design and Analysis of Algorithms Lab",
+          "subjectId": "ADA",
+          "faculty": "Mrs. Pooja T S",
+          "facultyShort": "PTS"
+        },
+        "Batch 2": {
+          "subject": "Computer Graphics & Multimedia Lab",
+          "subjectId": "CGM",
+          "faculty": "Mr. Uday Kumar",
+          "facultyShort": "UD"
+        }
+      }
+    },
+    {
+      "startTime": "15:15",
+      "endTime": "16:30",
+      "subject": "Sports",
+      "subjectId": "SPORTS",
+      "faculty": "Physical Education Dept",
+      "facultyShort": "PED",
+      "type": "Activity",
+      "isLab": false
+    }
+  ],
+  "Tuesday": [
+    {
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "subject": "Blockchain Technology",
+      "subjectId": "BT",
+      "faculty": "Mr. Madhu S",
+      "facultyShort": "MS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "subject": "Enterprise Resource Planning",
+      "subjectId": "ERP",
+      "faculty": "Mr. Guraprasad",
+      "facultyShort": "GP",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "subject": "Fundamentals of Artificial Intelligence",
+      "subjectId": "FAI",
+      "faculty": "Ms. Ashwini",
+      "facultyShort": "AS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "12:00",
+      "endTime": "12:45",
+      "subject": "Lunch Break",
+      "subjectId": "BREAK",
+      "faculty": "-",
+      "facultyShort": "-",
+      "type": "Break",
+      "isLab": false
+    },
+    {
+      "startTime": "12:45",
+      "endTime": "14:30",
+      "subject": "Lab Session",
+      "subjectId": "LAB",
+      "type": "Lab",
+      "isLab": true,
+      "batches": {
+        "Batch 1": {
+          "subject": "Computer Graphics & Multimedia Lab",
+          "subjectId": "CGM",
+          "faculty": "Mr. Uday Kumar",
+          "facultyShort": "UD"
+        },
+        "Batch 2": {
+          "subject": "Design and Analysis of Algorithms Lab",
+          "subjectId": "ADA",
+          "faculty": "Mrs. Pooja T S",
+          "facultyShort": "PTS"
+        }
+      }
+    },
+    {
+      "startTime": "14:30",
+      "endTime": "15:15",
+      "subject": "Library",
+      "subjectId": "LIB",
+      "faculty": "Librarian",
+      "facultyShort": "LIB",
+      "type": "Self Study",
+      "isLab": false
+    },
+    {
+      "startTime": "15:15",
+      "endTime": "16:30",
+      "subject": "Sports",
+      "subjectId": "SPORTS",
+      "faculty": "Physical Education Dept",
+      "facultyShort": "PED",
+      "type": "Activity",
+      "isLab": false
+    }
+  ],
+  "Wednesday": [
+    {
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "subject": "Network Security Lab",
+      "subjectId": "LAB",
+      "type": "Lab",
+      "isLab": true,
+      "batches": {
+        "Batch 1": {
+          "subject": "Network Security Lab",
+          "subjectId": "NS",
+          "faculty": "Mr. Tejaswi S",
+          "facultyShort": "TS"
+        },
+        "Batch 2": {
+          "subject": "Network Security Lab",
+          "subjectId": "NS",
+          "faculty": "Mr. Guraprasad",
+          "facultyShort": "GP"
+        }
+      }
+    },
+    {
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "subject": "Library",
+      "subjectId": "LIB",
+      "faculty": "Librarian",
+      "facultyShort": "LIB",
+      "type": "Self Study",
+      "isLab": false
+    },
+    {
+      "startTime": "12:00",
+      "endTime": "12:45",
+      "subject": "Lunch Break",
+      "subjectId": "BREAK",
+      "faculty": "-",
+      "facultyShort": "-",
+      "type": "Break",
+      "isLab": false
+    },
+    {
+      "startTime": "12:45",
+      "endTime": "13:45",
+      "subject": "Network Security",
+      "subjectId": "NS",
+      "faculty": "Mr. Tejaswi S",
+      "facultyShort": "TS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "13:45",
+      "endTime": "14:30",
+      "subject": "Computer Graphics & Multimedia",
+      "subjectId": "CGM",
+      "faculty": "Mr. Uday Kumar",
+      "facultyShort": "UD",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "14:30",
+      "endTime": "15:15",
+      "subject": "Fundamentals of Artificial Intelligence",
+      "subjectId": "FAI",
+      "faculty": "Ms. Ashwini",
+      "facultyShort": "AS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "15:15",
+      "endTime": "16:30",
+      "subject": "Sports",
+      "subjectId": "SPORTS",
+      "faculty": "Physical Education Dept",
+      "facultyShort": "PED",
+      "type": "Activity",
+      "isLab": false
+    }
+  ],
+  "Thursday": [
+    {
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "subject": "Design and Analysis of Algorithms",
+      "subjectId": "ADA",
+      "faculty": "Mrs. Pooja T S",
+      "facultyShort": "PTS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "subject": "Blockchain Technology",
+      "subjectId": "BT",
+      "faculty": "Mr. Madhu S",
+      "facultyShort": "MS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "11:00",
+      "endTime": "12:45",
+      "subject": "AI Tools and its applications Lab",
+      "subjectId": "LAB",
+      "type": "Lab",
+      "isLab": true,
+      "batches": {
+        "Batch 1": {
+          "subject": "AI Tools and its applications Lab",
+          "subjectId": "AILAB",
+          "faculty": "Ms. Ashwini",
+          "facultyShort": "AS"
+        },
+        "Batch 2": {
+          "subject": "AI Tools and its applications Lab",
+          "subjectId": "AILAB",
+          "faculty": "Mr. Rudresh Y R",
+          "facultyShort": "RYR"
+        }
+      }
+    },
+    {
+      "startTime": "12:45",
+      "endTime": "13:45",
+      "subject": "Lunch Break",
+      "subjectId": "BREAK",
+      "faculty": "-",
+      "facultyShort": "-",
+      "type": "Break",
+      "isLab": false
+    },
+    {
+      "startTime": "13:45",
+      "endTime": "15:15",
+      "subject": "Lab Session",
+      "subjectId": "LAB",
+      "type": "Lab",
+      "isLab": true,
+      "batches": {
+        "Batch 1": {
+          "subject": "Computer Graphics & Multimedia Lab",
+          "subjectId": "CGM",
+          "faculty": "Mr. Uday Kumar",
+          "facultyShort": "UD"
+        },
+        "Batch 2": {
+          "subject": "Design and Analysis of Algorithms Lab",
+          "subjectId": "ADA",
+          "faculty": "Mrs. Pooja T S",
+          "facultyShort": "PTS"
+        }
+      }
+    },
+    {
+      "startTime": "15:15",
+      "endTime": "16:30",
+      "subject": "Sports",
+      "subjectId": "SPORTS",
+      "faculty": "Physical Education Dept",
+      "facultyShort": "PED",
+      "type": "Activity",
+      "isLab": false
+    }
+  ],
+  "Friday": [
+    {
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "subject": "Computer Graphics & Multimedia",
+      "subjectId": "CGM",
+      "faculty": "Mr. Uday Kumar",
+      "facultyShort": "UD",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "subject": "Design and Analysis of Algorithms",
+      "subjectId": "ADA",
+      "faculty": "Mrs. Pooja T S",
+      "facultyShort": "PTS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "subject": "Blockchain Technology",
+      "subjectId": "BT",
+      "faculty": "Mr. Madhu S",
+      "facultyShort": "MS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "12:00",
+      "endTime": "12:45",
+      "subject": "Lunch Break",
+      "subjectId": "BREAK",
+      "faculty": "-",
+      "facultyShort": "-",
+      "type": "Break",
+      "isLab": false
+    },
+    {
+      "startTime": "12:45",
+      "endTime": "13:45",
+      "subject": "Enterprise Resource Planning",
+      "subjectId": "ERP",
+      "faculty": "Mr. Guraprasad",
+      "facultyShort": "GP",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "13:45",
+      "endTime": "15:15",
+      "subject": "Network Security Lab",
+      "subjectId": "LAB",
+      "type": "Lab",
+      "isLab": true,
+      "batches": {
+        "Batch 1": {
+          "subject": "Network Security Lab",
+          "subjectId": "NS",
+          "faculty": "Mr. Tejaswi S",
+          "facultyShort": "TS"
+        },
+        "Batch 2": {
+          "subject": "Network Security Lab",
+          "subjectId": "NS",
+          "faculty": "Mr. Guraprasad",
+          "facultyShort": "GP"
+        }
+      }
+    },
+    {
+      "startTime": "15:15",
+      "endTime": "16:30",
+      "subject": "Sports",
+      "subjectId": "SPORTS",
+      "faculty": "Physical Education Dept",
+      "facultyShort": "PED",
+      "type": "Activity",
+      "isLab": false
+    }
+  ],
+  "Saturday": [
+    {
+      "startTime": "09:00",
+      "endTime": "09:15",
+      "subject": "Manthana (College Prayer)",
+      "subjectId": "PRAYER",
+      "faculty": "All Faculty",
+      "facultyShort": "ALL",
+      "type": "Assembly",
+      "isLab": false,
+      "notes": "Weekly college assembly & prayer"
+    },
+    {
+      "startTime": "09:15",
+      "endTime": "10:15",
+      "subject": "Design and Analysis of Algorithms",
+      "subjectId": "ADA",
+      "faculty": "Mrs. Pooja T S",
+      "facultyShort": "PTS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "10:15",
+      "endTime": "11:15",
+      "subject": "Network Security",
+      "subjectId": "NS",
+      "faculty": "Mr. Tejaswi S",
+      "facultyShort": "TS",
+      "type": "Theory",
+      "isLab": false
+    },
+    {
+      "startTime": "11:15",
+      "endTime": "11:30",
+      "subject": "Short Break",
+      "subjectId": "BREAK",
+      "faculty": "-",
+      "facultyShort": "-",
+      "type": "Break",
+      "isLab": false
+    },
+    {
+      "startTime": "11:30",
+      "endTime": "13:30",
+      "subject": "Lab Session",
+      "subjectId": "LAB",
+      "type": "Lab",
+      "isLab": true,
+      "batches": {
+        "Batch 1": {
+          "subject": "Design and Analysis of Algorithms Lab",
+          "subjectId": "ADA",
+          "faculty": "Mrs. Pooja T S",
+          "facultyShort": "PTS"
+        },
+        "Batch 2": {
+          "subject": "Computer Graphics & Multimedia Lab",
+          "subjectId": "CGM",
+          "faculty": "Mr. Uday Kumar",
+          "facultyShort": "UD"
+        }
+      }
+    }
+  ],
+  "Sunday": []
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Login & Onboarding — BCA Buddy | SDC Mysuru</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#3B0764">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" href="./assets/images/college/sdc-logo.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/dark.css">
+  <link rel="stylesheet" href="./assets/css/animations.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script>
+    if (!localStorage.getItem('bca_current_user') && !window.location.pathname.endsWith('setup.html')) {
+      window.location.href = './setup.html';
+    }
+  </script>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <main class="main-content" style="max-width:540px; display:flex; align-items:center; min-height:85vh; margin:0 auto;">
+    <div class="content-card fade-in" style="width:100%; padding:32px 24px; box-shadow:var(--shadow-lg);">
+      <div style="text-align:center; margin-bottom:24px;">
+        <img src="./assets/images/app-icon.svg" style="width:88px; height:88px; border-radius:50%; margin-bottom:12px; background:#FFF; border:2px solid var(--border-subtle); padding:4px;" alt="SDC Logo">
+        <h2 style="font-size:1.4rem; font-weight:900;">BCA Buddy Login</h2>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Seshadripuram Degree College, Mysuru • V Sem A</p>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="loginName" class="form-control" placeholder="Enter your full name" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label">Semester</label>
+            <input type="text" class="form-control" value="V Semester" readonly style="background:var(--bg-main); opacity:0.9;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Section</label>
+            <input type="text" class="form-control" value="Section A" readonly style="background:var(--bg-main); opacity:0.9;">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Laboratory Batch</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;">
+            <label style="border:2px solid var(--primary-light); background:var(--primary-subtle); padding:12px; border-radius:var(--radius-md); cursor:pointer; text-align:center;" id="labelBatch1">
+              <input type="radio" name="loginBatch" value="Batch 1" checked style="display:none;" onchange="selectBatch('Batch 1')">
+              <div style="font-weight:800; font-size:0.95rem; color:var(--primary-light);">Batch 1</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Roll No: 1–30</div>
+            </label>
+            <label style="border:2px solid var(--border-subtle); padding:12px; border-radius:var(--radius-md); cursor:pointer; text-align:center;" id="labelBatch2">
+              <input type="radio" name="loginBatch" value="Batch 2" style="display:none;" onchange="selectBatch('Batch 2')">
+              <div style="font-weight:800; font-size:0.95rem;">Batch 2</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">Roll No: 31+</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:18px;">
+          <label class="form-label">Select Account Role</label>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:4px;">
+            <label style="border:2px solid var(--primary-light); background:var(--primary-subtle); padding:10px 6px; border-radius:var(--radius-md); cursor:pointer; text-align:center;" id="roleLabelStudent">
+              <input type="radio" name="loginRole" value="Student" checked style="display:none;" onchange="selectRole('Student')">
+              <div style="font-weight:800; font-size:0.88rem; color:var(--primary-light);">Student</div>
+              <div style="font-size:0.68rem; color:var(--text-muted);">Classmate</div>
+            </label>
+            <label style="border:2px solid var(--border-subtle); padding:10px 6px; border-radius:var(--radius-md); cursor:pointer; text-align:center;" id="roleLabelCR">
+              <input type="radio" name="loginRole" value="CR" style="display:none;" onchange="selectRole('CR')">
+              <div style="font-weight:800; font-size:0.88rem;">CR</div>
+              <div style="font-size:0.68rem; color:var(--text-muted);">Class Rep</div>
+            </label>
+            <label style="border:2px solid var(--border-subtle); padding:10px 6px; border-radius:var(--radius-md); cursor:pointer; text-align:center;" id="roleLabelAdmin">
+              <input type="radio" name="loginRole" value="Admin" style="display:none;" onchange="selectRole('Admin')">
+              <div style="font-weight:800; font-size:0.88rem;">Admin</div>
+              <div style="font-size:0.68rem; color:var(--text-muted);">Administrator</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="passcodeContainer" style="display:none; margin-top:14px; background:var(--bg-main); padding:14px; border-radius:var(--radius-md); border:1px dashed var(--accent);">
+          <label class="form-label" id="passcodeLabel" style="color:var(--accent);">🔐 Enter Passcode</label>
+          <input type="password" id="loginPasscode" class="form-control" placeholder="Enter authorization code">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="padding:14px; font-size:1rem; margin-top:16px;">
+          Continue to BCA Buddy ➔
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    let activeBatch = 'Batch 1';
+    let activeRole = 'Student';
+
+    function selectBatch(batch) {
+      activeBatch = batch;
+      document.getElementById('labelBatch1').style.borderColor = batch === 'Batch 1' ? 'var(--primary-light)' : 'var(--border-subtle)';
+      document.getElementById('labelBatch1').style.background = batch === 'Batch 1' ? 'var(--primary-subtle)' : 'transparent';
+      document.getElementById('labelBatch1').querySelector('div').style.color = batch === 'Batch 1' ? 'var(--primary-light)' : 'var(--text-primary)';
+      
+      document.getElementById('labelBatch2').style.borderColor = batch === 'Batch 2' ? 'var(--primary-light)' : 'var(--border-subtle)';
+      document.getElementById('labelBatch2').style.background = batch === 'Batch 2' ? 'var(--primary-subtle)' : 'transparent';
+      document.getElementById('labelBatch2').querySelector('div').style.color = batch === 'Batch 2' ? 'var(--primary-light)' : 'var(--text-primary)';
+    }
+
+    function selectRole(role) {
+      activeRole = role;
+      const roles = ['Student', 'CR', 'Admin'];
+      roles.forEach(r => {
+        const el = document.getElementById('roleLabel' + r);
+        const isSelected = r === role;
+        el.style.borderColor = isSelected ? 'var(--primary-light)' : 'var(--border-subtle)';
+        el.style.background = isSelected ? 'var(--primary-subtle)' : 'transparent';
+        el.querySelector('div').style.color = isSelected ? 'var(--primary-light)' : 'var(--text-primary)';
+      });
+
+      const passContainer = document.getElementById('passcodeContainer');
+      const passInput = document.getElementById('loginPasscode');
+      const passLabel = document.getElementById('passcodeLabel');
+
+      if (role === 'CR') {
+        passContainer.style.display = 'block';
+        passLabel.textContent = '🔐 Enter CR Passcode';
+        passInput.placeholder = 'Enter CR passcode';
+        passInput.required = true;
+      } else if (role === 'Admin') {
+        passContainer.style.display = 'block';
+        passLabel.textContent = '🛡️ Enter Admin Passcode';
+        passInput.placeholder = 'Enter Admin passcode';
+        passInput.required = true;
+      } else {
+        passContainer.style.display = 'none';
+        passInput.required = false;
+        passInput.value = '';
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('loginName').value.trim();
+      const passcode = document.getElementById('loginPasscode').value;
+
+      try {
+        await BCA_AUTH.login(name, activeBatch, activeRole, passcode);
+        BCA_UI.showToast('Welcome to BCA Buddy, ' + name + '! 👋', 'success');
+        setTimeout(() => {
+          window.location.href = './index.html';
+        }, 400);
+      } catch (err) {
+        BCA_UI.showToast(err.message, 'danger');
+      }
+    }
+  </script>
+</div>
+  <script src="./assets/js/firebase.js"></script>
+  <script src="./assets/js/auth.js"></script>
+  <script src="./assets/js/timetable.js"></script>
+  <script src="./assets/js/notifications.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script src="./assets/js/admin.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW note:', err));
+    }
+  </script>
+</body>
+</html>

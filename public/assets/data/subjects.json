@@ -1,0 +1,82 @@
+[
+  {
+    "id": "NS",
+    "name": "Network Security",
+    "code": "BCA501",
+    "shortName": "Network Security",
+    "faculty": "Mr. Tejaswi S",
+    "type": "Theory"
+  },
+  {
+    "id": "CGM",
+    "name": "Computer Graphics & Multimedia",
+    "code": "BCA502",
+    "shortName": "CG & Multimedia",
+    "faculty": "Mr. Uday Kumar",
+    "type": "Theory"
+  },
+  {
+    "id": "ERP",
+    "name": "Enterprise Resource Planning",
+    "code": "BCA503",
+    "shortName": "ERP",
+    "faculty": "Mr. Guraprasad",
+    "type": "Theory"
+  },
+  {
+    "id": "FAI",
+    "name": "Fundamentals of Artificial Intelligence",
+    "code": "BCA504",
+    "shortName": "Fundamentals of AI",
+    "faculty": "Ms. Ashwini",
+    "type": "Theory"
+  },
+  {
+    "id": "ADA",
+    "name": "Design and Analysis of Algorithms",
+    "code": "BCA505",
+    "shortName": "Algorithms (ADA)",
+    "faculty": "Mrs. Pooja T S",
+    "type": "Theory"
+  },
+  {
+    "id": "BT",
+    "name": "Blockchain Technology",
+    "code": "BCA506",
+    "shortName": "Blockchain Tech",
+    "faculty": "Mr. Madhu S",
+    "type": "Theory"
+  },
+  {
+    "id": "NS_LAB",
+    "name": "Network Security Lab",
+    "code": "BCA507L",
+    "shortName": "NS Lab",
+    "faculty": "Mr. Tejaswi S / Mr. Guraprasad",
+    "type": "Practical Lab"
+  },
+  {
+    "id": "ADA_LAB",
+    "name": "Design and Analysis of Algorithms Lab",
+    "code": "BCA508L",
+    "shortName": "ADA Lab",
+    "faculty": "Mrs. Pooja T S",
+    "type": "Practical Lab"
+  },
+  {
+    "id": "CGM_LAB",
+    "name": "Computer Graphics & Multimedia Lab",
+    "code": "BCA509L",
+    "shortName": "CGM Lab",
+    "faculty": "Mr. Uday Kumar",
+    "type": "Practical Lab"
+  },
+  {
+    "id": "AI_TOOLS_LAB",
+    "name": "AI Tools and Its Applications",
+    "code": "BCA510L",
+    "shortName": "AI Tools Lab",
+    "faculty": "Ms. Ashwini / Mr. Rudresh Y R",
+    "type": "Practical Lab"
+  }
+]
